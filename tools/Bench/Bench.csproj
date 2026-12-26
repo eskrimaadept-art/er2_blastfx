@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net6.0</TargetFramework><RollForward>Major</RollForward><EnableDefaultCompileItems>false</EnableDefaultCompileItems><Optimize>true</Optimize><DefineConstants>ART</DefineConstants>
+    <OutputPath Condition="'$(Old)'=='1'">bin/old/</OutputPath><OutputPath Condition="'$(Old)'!='1'">bin/new/</OutputPath><AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath></PropertyGroup>
+  <ItemGroup><Compile Include="Program.cs" /><Compile Include="../../core/Scene.cs" />
+    <Compile Include="old/BlastCore.cs" Condition="'$(Old)'=='1'" /><Compile Include="../../core/BlastCore.cs" Condition="'$(Old)'!='1'" /><Compile Include="../../core/GameArt.cs" /></ItemGroup>
+</Project>
